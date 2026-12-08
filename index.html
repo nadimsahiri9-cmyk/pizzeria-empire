@@ -4,13 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Pizzeria Empire — Pépite Arcade</title>
-  <meta name="theme-color" content="#7a1f2b">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <meta property="og:title" content="Pizzeria Empire — Pépite Arcade">
-  <meta property="og:description" content="Crée ton empire de la pizza : du food truck à la franchise ! Jeu rétro gratuit, joue 30 secondes.">
-  <meta property="og:image" content="assets/cover.jpg">
-  <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,7 +17,11 @@
 
   <div id="agebar">
     <span id="age-label">🛵 Food Truck</span>
+    <span id="stars-label" class="hidden"></span>
     <button id="ageup-btn" class="hidden" disabled></button>
+    <button id="prestige-btn" class="hidden"></button>
+    <button id="staff-btn">👨‍🍳 Équipe</button>
+    <button id="menu-btn">📖 Carte</button>
     <button id="music-btn">🎵 Musique</button>
   </div>
 
@@ -35,9 +32,10 @@
   <section id="missions">
     <div class="missions-head">
       <span>🎯 <b>Objectifs du jour</b></span>
-      <span id="rival-line">Chez Tonio : score 0</span>
+      <span id="rival-line">Chez Tonio : score 0 <button id="counter-btn" disabled>⚔️</button></span>
     </div>
     <div id="mission-rows"></div>
+    <div id="ms-line"></div>
   </section>
 
   <div id="info-panel" class="hidden"></div>
@@ -56,6 +54,18 @@
     </div>
   </div>
 
+  <div id="perk-modal" class="hidden">
+    <div class="modal-box">
+      <div id="perk-icon">🔧</div>
+      <div id="perk-text"></div>
+      <div id="perk-buttons"></div>
+    </div>
+  </div>
+
+  <div id="panel-staff" class="panel hidden"></div>
+  <div id="panel-menu" class="panel hidden"></div>
+  <div id="panel-prestige" class="panel hidden"></div>
+
   <footer id="buildbar"></footer>
 
   <div id="toasts"></div>
@@ -72,10 +82,5 @@
   </div>
 
   <script src="game.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-  </script>
 </body>
 </html>

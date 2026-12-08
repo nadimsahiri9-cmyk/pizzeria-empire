@@ -366,3 +366,119 @@ body {
 }
 
 .hidden { display: none !important; }
+
+/* ---- V2 : panneaux staff / carte / prestige ---- */
+.panel {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 84px;
+  width: min(92vw, 420px);
+  max-height: 58vh;
+  overflow-y: auto;
+  background: rgba(26, 14, 34, 0.97);
+  border: 3px solid var(--jaune);
+  border-radius: 14px;
+  padding: 10px;
+  z-index: 40;
+  animation: panelIn 0.18s ease-out;
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(14px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.panel-head b { color: var(--jaune); font-size: 15px; }
+.panel-close {
+  font-family: inherit;
+  background: none;
+  border: 2px solid #5e3a70;
+  color: var(--creme);
+  border-radius: 8px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.panel-intro { font-size: 11px; opacity: 0.85; line-height: 1.45; margin-bottom: 8px; }
+.panel-intro b { color: var(--jaune); }
+.panel-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid #3d2350;
+  padding: 7px 0;
+}
+.panel-row.owned { opacity: 0.9; }
+.row-main b { color: var(--creme); font-size: 13px; display: block; }
+.row-main small { display: block; font-size: 10px; opacity: 0.8; line-height: 1.35; }
+.row-actions { display: flex; flex-direction: column; gap: 4px; }
+.row-actions button, .panel-row > button, .panel-go {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--creme);
+  background: var(--vert);
+  color: #12321a;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.row-actions button:disabled, .panel-row > button:disabled { opacity: 0.45; cursor: not-allowed; }
+.row-actions button.ghost {
+  background: transparent;
+  color: var(--creme);
+  border-color: #5e3a70;
+}
+.panel-row .owned-mark { font-size: 11px; color: var(--vert); white-space: nowrap; }
+.panel-go { display: block; width: 100%; margin-top: 8px; font-size: 13px; padding: 10px; }
+.panel-go:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- Modale de perks (même famille que les choix) ---- */
+#perk-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 5, 18, 0.75);
+  z-index: 60;
+}
+#perk-icon { font-size: 34px; margin-bottom: 6px; }
+#perk-text { font-size: 12px; line-height: 1.45; margin-bottom: 10px; }
+#perk-buttons { display: flex; flex-direction: column; gap: 6px; }
+#perk-buttons button {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--creme);
+  background: linear-gradient(180deg, #6a3fa0, #4b2a75);
+  color: var(--creme);
+  cursor: pointer;
+}
+#perk-buttons button:active { transform: scale(0.97); }
+
+/* ---- HUD/missions V2 ---- */
+#stars-label { color: #ffd23f; font-size: 12px; margin-right: 6px; }
+#rival-line.alert-war { color: #ffd23f; animation: blink 0.8s infinite; }
+#counter-btn {
+  font-family: inherit;
+  font-size: 12px;
+  background: none;
+  border: 2px solid #ff9d9d;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 1px 6px;
+  margin-left: 4px;
+}
+#counter-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+#ms-line { font-size: 11px; color: var(--jaune); margin-top: 4px; line-height: 1.35; }
+#ms-line.done { color: var(--vert); }
+.info-perk { font-size: 10px; color: #b9e2ff; margin: 2px 0; }
