@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Pizzeria Empire — Pépite Arcade</title>
+  <meta name="theme-color" content="#7a1f2b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta property="og:title" content="Pizzeria Empire — Pépite Arcade">
+  <meta property="og:description" content="Crée ton empire de la pizza : du food truck à la franchise ! Jeu rétro gratuit, joue 30 secondes.">
+  <meta property="og:image" content="assets/cover.jpg">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="hud">
+    <div class="res" id="res-cash">💶 <b>0 €</b> <small>caisse</small></div>
+    <div class="res" id="res-pizza">🍕 <b>0</b> <small>pizzas</small></div>
+    <div class="res" id="res-ing">🧀 <b>0</b> <small>ingréd.</small></div>
+    <div class="res" id="res-rep">⭐ <b>0/100</b> <small>avis</small></div>
+    <div class="res" id="res-clean">🧽 <b>100%</b> <small>propreté</small></div>
+  </header>
+
+  <div id="agebar">
+    <span id="age-label">🛵 Food Truck</span>
+    <button id="ageup-btn" class="hidden" disabled></button>
+    <button id="music-btn">🎵 Musique</button>
+  </div>
+
+  <main id="stage">
+    <canvas id="game"></canvas>
+  </main>
+
+  <section id="missions">
+    <div class="missions-head">
+      <span>🎯 <b>Objectifs du jour</b></span>
+      <span id="rival-line">Chez Tonio : score 0</span>
+    </div>
+    <div id="mission-rows"></div>
+  </section>
+
+  <div id="info-panel" class="hidden"></div>
+
+  <div id="event-card" class="hidden">
+    <div id="event-icon">🍕</div>
+    <div id="event-title"></div>
+    <div id="event-text"></div>
+  </div>
+
+  <div id="choice-modal" class="hidden">
+    <div class="modal-box">
+      <div id="choice-icon">🚨</div>
+      <div id="choice-text"></div>
+      <div id="choice-buttons"></div>
+    </div>
+  </div>
+
+  <footer id="buildbar"></footer>
+
+  <div id="toasts"></div>
+  <div id="fx"></div>
+
+  <div id="splash">
+    <div class="sp-box">
+      <div class="sp-pizza"></div>
+      <div class="sp-title">PIZZERIA<span>EMPIRE</span></div>
+      <div class="sp-sub">De la première part à la franchise</div>
+      <div class="sp-brand">Un jeu Pépite Arcade</div>
+      <button class="sp-btn" id="sp-play">CRÉER TON EMPIRE</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
